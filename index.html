@@ -100,6 +100,7 @@
       border-radius: 7px;
       display: flex;
       flex-direction: column;
+      min-height: 0; /* ADICIONADO: obriga o card a caber na altura do slide */
       overflow: hidden;
     }
 
@@ -131,25 +132,25 @@
       font-weight: 400;
     }
 
-.card-body {
-  flex: 1;
-  padding: 0.9rem 1rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  gap: 0.55rem;
-  overflow-x: auto;
-  overflow-y: hidden; /* Impede a barra de rolagem vertical indesejada */
-}
+    .card-body {
+      flex: 1;
+      min-height: 0; /* ADICIONADO: evita estouro vertical */
+      padding: 0.9rem 1rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      gap: 0.55rem;
+      overflow: hidden; /* ALTERADO: ambos os eixos hidden eliminam as barras */
+    }
 /* Evita que o MathJax force altura extra no contêiner */
-.card-body mjx-container {
-  margin: 0.15em 0 !important;
-  max-width: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
-}
+    .card-body mjx-container {
+      margin: 0 !important;
+      max-width: 100%;
+      overflow-x: auto; /* Mantém rolagem horizontal APENAS dentro da fórmula se a tela for estreita */
+      overflow-y: hidden;
+    }
     /* Cartões de faixa inteira (Painéis 3 a 5) */
     .row-card {
       flex: 1;
@@ -163,6 +164,7 @@
       font-size: 1.24rem;
       line-height: 1.5;
       color: #FFFFFF;
+      max-width: 100%; /* ADICIONADO: impede que a div da equação alargue o card */
     }
 
     .caption-muted {
