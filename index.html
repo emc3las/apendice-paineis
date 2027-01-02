@@ -450,19 +450,25 @@ panel-6 .prose-body {
       <span class="card-title">Representação Matricial Aberta</span>
       <span class="card-subtitle">
         Coordenadas Retangulares $(x, y, z)$ &nbsp;•&nbsp;
-        <a href="https://youtu.be/HxH7fAQjt70?t=440" target="_blank" rel="noopener" class="colab-link" style="font-size: 0.76rem; opacity: 0.85;">Derivação em vídeo (07:20) ↗</a>
+        <a href="https://youtu.be" target="_blank" rel="noopener" class="colab-link" style="font-size: 0.76rem; opacity: 0.85;">Derivação em vídeo (07:20) ↗</a>
       </span>
     </div>
     <div class="card-body" style="justify-content: space-evenly; padding: 0.85rem 1.2rem;">
       <div class="math-block">
         $$\tensor{I} = \begin{bmatrix} I_{xx} & I_{xy} & I_{xz} \\ I_{yx} & I_{yy} & I_{yz} \\ I_{zx} & I_{zy} & I_{zz} \end{bmatrix} = \begin{bmatrix} \iiint_V \rho\,(y^2 + z^2)\,dV & -\iiint_V \rho\,xy\,dV & -\iiint_V \rho\,xz\,dV \\[0.9em] -\iiint_V \rho\,yx\,dV & \iiint_V \rho\,(x^2 + z^2)\,dV & -\iiint_V \rho\,yz\,dV \\[0.9em] -\iiint_V \rho\,zx\,dV & -\iiint_V \rho\,zy\,dV & \iiint_V \rho\,(x^2 + y^2)\,dV \end{bmatrix}$$
       </div>
-      <p class="caption-sub">
-        <span class="hl-green">Diagonal ($I_{xx}, I_{yy}, I_{zz}$):</span> momentos de inércia de massa. &nbsp;|&nbsp;
-        <span class="hl-gold">Fora da diagonal ($I_{xy}, I_{xz}, I_{yz}$):</span> produtos de inércia (anulam-se nos eixos principais $\{\hat{e}_1, \hat{e}_2, \hat{e}_3\}$).
-      </p>
-      <p class="caption-muted">
-        Na base dos eixos principais ($I_{ij} = 0$ para $i \neq j$), governa a rotação 3D pela equação de Euler: $\tensor{I}\cdot\frac{d\vec{\omega}}{dt} + \vec{\omega} \times (\tensor{I}\cdot\vec{\omega}) = \vec{\mathcal{T}}$.
+
+      <div style="display: flex; flex-direction: column; gap: 0.45rem; text-align: left; max-width: 920px; width: 100%;">
+        <p class="caption-sub">
+          <span class="hl-green">Diagonal principal ($I_{xx}, I_{yy}, I_{zz}$) — Momentos de inércia de massa:</span> quantificam a resistência à aceleração angular em torno de cada eixo coordenado.
+        </p>
+        <p class="caption-sub">
+          <span class="hl-gold">Fora da diagonal ($I_{xy}, I_{xz}, I_{yz}$) — Produtos de inércia:</span> medem a assimetria da distribuição de massa em relação aos planos coordenados (com $I_{ij} = I_{ji}$).
+        </p>
+      </div>
+
+      <p class="caption-muted" style="border-top: 1px solid #242424; padding-top: 0.55rem; width: 100%; max-width: 920px;">
+        Nota sobre a notação: $dV = dx\,dy\,dz$ representa o elemento infinitesimal de volume no domínio $V$ (não confundir com velocidade), e $\rho = \rho(x,y,z)$ é a massa específica local.
       </p>
     </div>
   </div>
