@@ -431,26 +431,29 @@ panel-6 .prose-body {
 <!-- NOVO PAINEL (ENTRE PAINEL 2 E PAINEL 3): TENSOR DE INÉRCIA            -->
 <!-- ===================================================================== -->
 <section id="painel-inercia" class="slide-panel">
-  <!-- Cartão 1: Definição -->
-  <div class="card row-card">
+  <!-- Cartão 1: Compacto (abraça apenas a altura da fórmula) -->
+  <div class="card" style="flex: 0 0 auto;">
     <div class="card-header">
       <span class="card-title">Definição — Tensor de Inércia ($\tensor{I}$)</span>
       <span class="card-subtitle">Operador linear simétrico que mapeia $\vec{\omega}$ em $\vec{L}$ de um corpo rígido</span>
     </div>
-    <div class="card-body">
+    <div class="card-body" style="padding: 0.7rem 1.2rem;">
       <div class="math-block">
         $$\vec{L} = \tensor{I} \cdot \vec{\omega} = \iiint_V \rho(\vec{r}) \, \vec{r} \times (\vec{\omega} \times \vec{r}) \, dV \quad \Longrightarrow \quad \tensor{I} = \iiint_V \rho(\vec{r}) \Big( |\vec{r}|^2\,\tensor{1} - \vec{r} \otimes \vec{r} \Big) dV$$
       </div>
     </div>
   </div>
 
-  <!-- Cartão 2: Representação Matricial e Propriedades -->
-  <div class="card row-card">
+  <!-- Cartão 2: Expandido (ocupa todo o restante do slide) -->
+  <div class="card" style="flex: 1;">
     <div class="card-header">
       <span class="card-title">Representação Matricial Aberta</span>
-      <span class="card-subtitle">Coordenadas Retangulares $(x, y, z)$</span>
+      <span class="card-subtitle">
+        Coordenadas Retangulares $(x, y, z)$ &nbsp;•&nbsp;
+        <a href="https://youtu.be/HxH7fAQjt70?t=440" target="_blank" rel="noopener" class="colab-link" style="font-size: 0.76rem; opacity: 0.85;">Derivação em vídeo (07:20) ↗</a>
+      </span>
     </div>
-    <div class="card-body">
+    <div class="card-body" style="justify-content: space-evenly; padding: 0.85rem 1.2rem;">
       <div class="math-block">
         $$\tensor{I} = \begin{bmatrix} I_{xx} & I_{xy} & I_{xz} \\ I_{yx} & I_{yy} & I_{yz} \\ I_{zx} & I_{zy} & I_{zz} \end{bmatrix} = \begin{bmatrix} \iiint_V \rho\,(y^2 + z^2)\,dV & -\iiint_V \rho\,xy\,dV & -\iiint_V \rho\,xz\,dV \\[0.9em] -\iiint_V \rho\,yx\,dV & \iiint_V \rho\,(x^2 + z^2)\,dV & -\iiint_V \rho\,yz\,dV \\[0.9em] -\iiint_V \rho\,zx\,dV & -\iiint_V \rho\,zy\,dV & \iiint_V \rho\,(x^2 + y^2)\,dV \end{bmatrix}$$
       </div>
